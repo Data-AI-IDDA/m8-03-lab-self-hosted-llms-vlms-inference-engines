@@ -1,43 +1,47 @@
 """
-Task 2 — Hit the local Ollama endpoint from Python.
+local_client.py
 
-Ollama exposes an OpenAI-compatible HTTP API on http://localhost:11434.
-That means the SAME client code you used for a hosted API works here —
-you only change the base URL (and the API key is a dummy value locally).
+This script calls a locally running Ollama model through its OpenAI-compatible
+HTTP endpoint.
 
-Run Ollama first (it starts a server automatically when you `ollama run`
-or `ollama serve`), then:
-
-    pip install -r requirements.txt
-    python local_client.py
+This is the same shape as a hosted LLM API call because the client sends an
+HTTP request with a model name, messages, and generation settings, then receives
+a response from an inference server. The main difference is where the inference
+server runs: with a hosted API it runs in the provider's cloud, while here it
+runs locally on my own machine at localhost.
 """
 
-from openai import OpenAI
-
-# Point the OpenAI client at your LOCAL Ollama server instead of the cloud.
-# This is the whole insight of the lab: "calling an LLM" is just an HTTP
-# request to an inference server — wherever that server happens to run.
-client = OpenAI(
-    base_url="http://localhost:11434/v1",
-    api_key="ollama",  # required by the client, but ignored by Ollama
-)
-
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+import requests
 
 
-def main() -> None:
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[
-            {"role": "system", "content": "You are a concise assistant."},
-            {"role": "user", "content": "In one sentence, what is an inference engine?"},
-        ],
-    )
-    print(response.choices[0].message.content)
-
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+URL = "http://localhost:11434/v1/chat/completions"
+MODEL = "qwen2.5:0.5b"
 
 
-if __name__ == "__main__":
-    main()
+payload = {
+    "model": MODEL,
+    "messages": [
+        {
+            "role": "system",
+            "content": "You are a concise assistant."
+        },
+        {
+            "role": "user",
+            "content": "Explain local LLM inference in two short sentences."
+        }
+    ],
+    "temperature": 0.2,
+    "max_tokens": 120,
+    "stream": False
+}
+
+
+response = requests.post(URL, json=payload, timeout=120)
+response.raise_for_status()
+
+data = response.json()
+message = data["choices"][0]["message"]["content"]
+
+print("Model:", MODEL)
+print("Response:")
+print(message)
