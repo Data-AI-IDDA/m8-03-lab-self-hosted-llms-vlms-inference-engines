@@ -22,7 +22,7 @@ client = OpenAI(
     api_key="ollama",  # required by the client, but ignored by Ollama
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODEL = "llama3.2:3b"
 
 
 def main() -> None:
@@ -35,8 +35,13 @@ def main() -> None:
     )
     print(response.choices[0].message.content)
 
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+    # REFLECTION:
+    # Yesterday we called Gemini by sending an HTTP POST to Google's servers.
+    # Today we send the exact same request to http://localhost:11434.
+    # The request structure, response format, and client code are identical.
+    # The only difference is base_url — cloud vs our own machine.
+    # This proves that "calling an LLM" is just an HTTP request to an
+    # inference server, wherever that server happens to run.
 
 
 if __name__ == "__main__":
