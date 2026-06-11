@@ -1,31 +1,25 @@
-"""
-Task 2 — Hit the local Ollama endpoint from Python.
-
-Ollama exposes an OpenAI-compatible HTTP API on http://localhost:11434.
-That means the SAME client code you used for a hosted API works here —
-you only change the base URL (and the API key is a dummy value locally).
-
-Run Ollama first (it starts a server automatically when you `ollama run`
-or `ollama serve`), then:
-
-    pip install -r requirements.txt
-    python local_client.py
-"""
-
+import os
 from openai import OpenAI
 
-# Point the OpenAI client at your LOCAL Ollama server instead of the cloud.
-# This is the whole insight of the lab: "calling an LLM" is just an HTTP
-# request to an inference server — wherever that server happens to run.
+# Task 2: Hit the local endpoint from Python
+#
+# WHY THIS IS THE "SAME SHAPE" AS A HOSTED API CALL:
+# Under the hood, an LLM is just software running on a server that receives
+# text and returns text. Whether that server is hosted in a massive Google data center
+# or running locally on your laptop via Ollama, the interface (an HTTP request)
+# is identical. By pointing the base_url to our localhost port (11434), we use the
+# exact same Python SDK and data structures we would use for a cloud provider.
+
+# Point the OpenAI client at your LOCAL Ollama server
 client = OpenAI(
     base_url="http://localhost:11434/v1",
-    api_key="ollama",  # required by the client, but ignored by Ollama
+    api_key="ollama",  # Required by the SDK, but Ollama ignores it locally
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
-
+MODEL = "llama3.2:3b"
 
 def main() -> None:
+    print(f"Sending request to local model: {MODEL}...")
     response = client.chat.completions.create(
         model=MODEL,
         messages=[
@@ -33,11 +27,9 @@ def main() -> None:
             {"role": "user", "content": "In one sentence, what is an inference engine?"},
         ],
     )
+    
+    print("\nResponse:")
     print(response.choices[0].message.content)
-
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
-
 
 if __name__ == "__main__":
     main()
