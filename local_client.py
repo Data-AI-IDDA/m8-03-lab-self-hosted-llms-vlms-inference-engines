@@ -22,7 +22,7 @@ client = OpenAI(
     api_key="ollama",  # required by the client, but ignored by Ollama
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODEL = "llama3.2:3b"  
 
 
 def main() -> None:
@@ -35,8 +35,8 @@ def main() -> None:
     )
     print(response.choices[0].message.content)
 
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+    print("\n--- Reflection ---")
+    print("This request has the 'same shape' as a hosted Gemini call because both rely on the exact same HTTP REST API architecture. Regardless of whether the model is running on Google's cloud or locally via Ollama, the client sends a structured JSON payload and receives a standardized JSON response.")
 
 
 if __name__ == "__main__":
