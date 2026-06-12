@@ -22,7 +22,7 @@ client = OpenAI(
     api_key="ollama",  # required by the client, but ignored by Ollama
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODEL = "llama3.2:3b"
 
 
 def main() -> None:
@@ -35,8 +35,11 @@ def main() -> None:
     )
     print(response.choices[0].message.content)
 
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+    # Reflection: This is "the same shape" as the hosted Gemini call because
+    # both follow the OpenAI API specification for chat completions.
+    # Whether the server is in the cloud (Gemini) or on localhost (Ollama),
+    # the client sends an HTTP POST request with a JSON body containing
+    # the model and messages, and receives a JSON response with the same structure.
 
 
 if __name__ == "__main__":
