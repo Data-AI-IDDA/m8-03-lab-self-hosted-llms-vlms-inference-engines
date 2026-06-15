@@ -19,10 +19,10 @@ from openai import OpenAI
 # request to an inference server — wherever that server happens to run.
 client = OpenAI(
     base_url="http://localhost:11434/v1",
-    api_key="ollama",  # required by the client, but ignored by Ollama
+    api_key="ollama",  # required by the client library, but ignored by Ollama locally
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODEL = "llama3.2:3b"
 
 
 def main() -> None:
@@ -35,8 +35,22 @@ def main() -> None:
     )
     print(response.choices[0].message.content)
 
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+    # --- WHY THIS IS "THE SAME SHAPE" AS A HOSTED GEMINI CALL ---
+    #
+    # When we called Gemini yesterday, our code:
+    #   1. Created a client pointed at Google's servers (a remote URL)
+    #   2. Sent a JSON payload with a model name + list of messages
+    #   3. Got back a response object and read .choices[0].message.content
+    #
+    # Here, we do EXACTLY the same three steps — the only difference is
+    # base_url="http://localhost:11434/v1" instead of Google's endpoint.
+    # The request shape (model, messages, role/content dicts) and the
+    # response shape (.choices[0].message.content) are identical because
+    # Ollama deliberately implements the OpenAI HTTP spec.
+    #
+    # This means "calling an LLM" is just an HTTP POST to an inference
+    # server. That server can live in Google's data center, on AWS, or
+    # on your own laptop — your Python code does not care.
 
 
 if __name__ == "__main__":
