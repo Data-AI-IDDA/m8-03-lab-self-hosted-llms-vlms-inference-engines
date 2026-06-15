@@ -1,0 +1,20 @@
+[
+  {
+    "model": "llama3.2:3b",
+    "load_s": 54.31,
+    "eval_count": 139,
+    "eval_s": 5.68,
+    "tokens_per_sec": 24.5,
+    "wall_s": 109.13,
+    "response": "An inference engine is a software component that applies logical rules to a knowledge base to deduce conclusions or make decisions. It's often used in artificial intelligence, rule-based systems, and expert systems. Running an inference engine locally means executing it on the user's device rather than relying on a hosted API.\n\nThis approach offers several benefits, including improved performance, reduced latency, and increased security. By processing data locally, the inference engine can avoid network requests and dependencies on external services, reducing the risk of data breaches or third-party service unavailability. Additionally, local execution can provide more control over the system's behavior and data access, making it a suitable choice for applications requiring high security or performance."
+  },
+  {
+    "model": "qwen2.5:0.5b",
+    "load_s": 13.62,
+    "eval_count": 459,
+    "eval_s": 2.19,
+    "tokens_per_sec": 209.4,
+    "wall_s": 56.86,
+    "response": "An inference engine is a type of machine learning model designed to make predictions or decisions based on input data without being explicitly programmed to do so. It operates by analyzing the patterns and relationships within the training dataset and making predictions accordingly.\n\nRunning an inference engine locally instead of calling a hosted API can be advantageous for several reasons:\n\n1. **Performance**: Locally running the engine may provide faster response times, especially when dealing with high-speed data streams or large datasets.\n\n2. **Scalability**: Local environments are more suitable for applications that require scalable performance, such as real-time analytics and batch processing.\n\n3. **Flexibility**: It allows you to experiment with different architectures without committing to a specific framework or language, making it easier to adapt your model based on your needs.\n\n4. **Customization**: You can tailor the inference engine's architecture, hyperparameters, and features (like feature extraction techniques) to better suit your specific requirements and constraints.\n\n5. **Security**: Running locally helps in maintaining system security by avoiding external risks associated with hosting services like cloud APIs.\n\n6. **Cost-Effectiveness**: Local environments are more cost-effective for large-scale projects where time is of utmost importance, compared to calling a hosted API frequently over several months or years.\n\n7. **Reusability**: Locally running the engine allows you to reuse its components and architecture if needed in other applications or projects that require similar functionality.\n\n8. **Customization**: Local environments enable users to customize the inference process, making them more flexible for various tasks and scenarios.\n\n9. **Reduced Infrastructure Costs**: By locally deploying the engine, you can avoid the high costs associated with hosting services such as Amazon EC2, which are typically based on paid plans.\n\n10. **Simplicity**: Running the model locally simplifies the development process by allowing direct access to your data and codebase without having to worry about dependencies or setup scripts.\n\nIn summary, running an inference engine locally can be more beneficial because it provides faster response times, scalability, flexibility, cost-effectiveness, customization options, reusability, customizability, reduced infrastructure costs, and simplicity. However, users should carefully consider the specific requirements of their project and potential limitations when deciding whether to use a local environment or call an external API."
+  }
+]
