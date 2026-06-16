@@ -1,17 +1,3 @@
-"""
-Task 2 — Hit the local Ollama endpoint from Python.
-
-Ollama exposes an OpenAI-compatible HTTP API on http://localhost:11434.
-That means the SAME client code you used for a hosted API works here —
-you only change the base URL (and the API key is a dummy value locally).
-
-Run Ollama first (it starts a server automatically when you `ollama run`
-or `ollama serve`), then:
-
-    pip install -r requirements.txt
-    python local_client.py
-"""
-
 from openai import OpenAI
 
 # Point the OpenAI client at your LOCAL Ollama server instead of the cloud.
@@ -22,7 +8,7 @@ client = OpenAI(
     api_key="ollama",  # required by the client, but ignored by Ollama
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODEL = "llama3.2:3b"
 
 
 def main() -> None:
@@ -34,10 +20,19 @@ def main() -> None:
         ],
     )
     print(response.choices[0].message.content)
-
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+    print("\n--- Reflection ---")
+    print(
+        "This is the same shape as yesterday's hosted Gemini call because both are "
+        "just HTTP POST requests to an OpenAI-style /chat/completions endpoint, with "
+        "a model name and a messages list, returning a JSON response with the same "
+        "structure. The client code, request format, and response parsing are "
+        "identical; the only thing that changed is the base_url — pointing at "
+        "localhost:11434 (my own machine) instead of a cloud provider's server. "
+        "This proves that 'calling an LLM' is fundamentally just talking to an "
+        "inference server over HTTP, regardless of whether that server is in a "
+        "data center or running on my laptop."
+    )
 
 
 if __name__ == "__main__":
-    main()
+    main() 
