@@ -22,7 +22,7 @@ client = OpenAI(
     api_key="ollama",  # required by the client, but ignored by Ollama
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODEL = "llama3.2:3b"
 
 
 def main() -> None:
@@ -35,8 +35,13 @@ def main() -> None:
     )
     print(response.choices[0].message.content)
 
-    # TODO (reflection): in a comment or a print, explain in your own words
-    # why this is "the same shape" as yesterday's hosted Gemini call.
+    # Reflection: Why is this "the same shape" as a hosted Gemini call?
+    # This is "the same shape" because it uses the exact same OpenAI-compatible 
+    # API structure: it sends a JSON payload with 'model' and 'messages' fields 
+    # to an HTTP endpoint. Whether that endpoint is hosted in the cloud (like Gemini 
+    # or OpenAI) or running locally via Ollama, the client-side code remains 
+    # identical—only the base_url and credentials change. This demonstrates that 
+    # LLMs are accessed as standardized web services.
 
 
 if __name__ == "__main__":
