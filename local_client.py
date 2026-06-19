@@ -12,6 +12,7 @@ or `ollama serve`), then:
     python local_client.py
 """
 
+import time
 from openai import OpenAI
 
 # Point the OpenAI client at your LOCAL Ollama server instead of the cloud.
@@ -22,22 +23,60 @@ client = OpenAI(
     api_key="ollama",  # required by the client, but ignored by Ollama
 )
 
-MODEL = "llama3.2:3b"  # TODO: change to a model you pulled with `ollama pull`
+MODELS = [
+    "llama3.2:3b",
+    "qwen2.5:0.5b",
+]
+PROMPT = "Explain what a transformer neural network is in exactly two sentences."
+
+
+
+def benchmark(model: str) -> None:
+    print(f"\n{'='*55}")
+    print(f"Model: {model}")
+    print(f"{'='*55}")
+
+    # Measure wall-clock time for the full response
+    start = time.perf_counter()
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": "You are a concise assistant."},
+            {"role": "user",   "content": PROMPT},
+        ],
+    )
+    elapsed = time.perf_counter() - start
+
+    answer = response.choices[0].message.content
+    token_count = response.usage.completion_tokens  # tokens in the reply
+
+    print(f"Answer     : {answer}")
+    print(f"Time       : {elapsed:.2f}s")
+    print(f"Tokens out : {token_count}")
+    print(f"Tokens/sec : {token_count / elapsed:.1f}  ← copy this into your report")
 
 
 def main() -> None:
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[
-            {"role": "system", "content": "You are a concise assistant."},
-            {"role": "user", "content": "In one sentence, what is an inference engine?"},
-        ],
-    )
-    print(response.choices[0].message.content)
+   for model in MODELS:
+       benchmark(model)
 
     # TODO (reflection): in a comment or a print, explain in your own words
     # why this is "the same shape" as yesterday's hosted Gemini call.
-
+    #
+    # Both calls follow the exact same pattern:
+    #   1. Create a client object with a base_url and an api_key.
+    #   2. Call client.chat.completions.create() with a model name + messages list.
+    #   3. Read the reply from response.choices[0].message.content.
+    #
+    # The ONLY difference is the base_url:
+    #   • Hosted Gemini  → https://generativelanguage.googleapis.com/...
+    #   • Local Ollama   → http://localhost:11434/v1
+    #
+    # Under the hood both are just HTTP POST requests carrying JSON.
+    # Ollama deliberately implements the OpenAI Chat Completions spec so that
+    # any existing OpenAI-compatible client works without code changes.
+    # This proves that "calling an LLM" is really just sending a JSON payload
+    # to an inference server — the server can live in the cloud or on your laptop.
 
 if __name__ == "__main__":
     main()
